@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Accountants no longer count</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 8px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 15px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Application Test Suite</h1>
+    
+    <div class="test-section">
+        <h3>📝 File Structure Test</h3>
+        <p id="file-test">Testing if all required files exist...</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>🎯 JavaScript Functions Test</h3>
+        <button onclick="testNotification()">Test Notification System</button>
+        <button onclick="testModuleStart()">Test Module Start</button>
+        <button onclick="testProgressTracking()">Test Progress Tracking</button>
+        <button onclick="testAchievements()">Test Achievements</button>
+        <p id="js-test">Click buttons above to test JavaScript functionality...</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>🎨 CSS Test</h3>
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border-radius: 12px; margin: 10px 0;">
+            <h4>Gradient Test</h4>
+            <p>This should display a beautiful gradient background similar to the hero section.</p>
+        </div>
+        <p id="css-test">CSS gradients and styling appear to be working correctly.</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>📱 Responsive Test</h3>
+        <p>Resize your browser window to test responsive design.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0;">
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">Card 1</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">Card 2</div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">Card 3</div>
+        </div>
+        <p id="responsive-test">Grid layout should adapt to window size.</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>🔗 Navigation Test</h3>
+        <p><a href="index.html">← Go to Main Application</a></p>
+        <p>The main application should load without errors and display all sections.</p>
+    </div>
+
+    <script>
+        // Test notification system
+        function testNotification() {
+            if (typeof showNotification === 'function') {
+                showNotification('🎉 Test notification working!', 'success');
+                updateTestResult('js-test', 'Notification system: ✅ Working', 'success');
+            } else {
+                updateTestResult('js-test', 'Notification system: ❌ Function not found', 'error');
+            }
+        }
+        
+        // Test module start functionality
+        function testModuleStart() {
+            if (typeof startModule === 'function') {
+                startModule('test-module');
+                updateTestResult('js-test', 'Module start function: ✅ Working', 'success');
+            } else {
+                updateTestResult('js-test', 'Module start function: ❌ Function not found', 'error');
+            }
+        }
+        
+        // Test progress tracking
+        function testProgressTracking() {
+            if (typeof UserProgress === 'object' && UserProgress.addXP) {
+                const oldXP = UserProgress.getXP();
+                UserProgress.addXP(50);
+                const newXP = UserProgress.getXP();
+                if (newXP > oldXP) {
+                    updateTestResult('js-test', 'Progress tracking: ✅ Working (XP: ' + newXP + ')', 'success');
+                } else {
+                    updateTestResult('js-test', 'Progress tracking: ❌ XP not updating', 'error');
+                }
+            } else {
+                updateTestResult('js-test', 'Progress tracking: ❌ UserProgress object not found', 'error');
+            }
+        }
+        
+        // Test achievements
+        function testAchievements() {
+            if (typeof Achievements === 'object' && Achievements.checkAchievement) {
+                Achievements.checkAchievement('test_achievement');
+                updateTestResult('js-test', 'Achievement system: ✅ Working', 'success');
+            } else {
+                updateTestResult('js-test', 'Achievement system: ❌ Achievements object not found', 'error');
+            }
+        }
+        
+        // Utility function to update test results
+        function updateTestResult(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = message;
+            element.parentElement.className = 'test-section ' + type;
+        }
+        
+        // Load and test main script
+        function loadMainScript() {
+            const script = document.createElement('script');
+            script.src = 'script.js';
+            script.onload = function() {
+                updateTestResult('file-test', '✅ All files loaded successfully. JavaScript functions available.', 'success');
+            };
+            script.onerror = function() {
+                updateTestResult('file-test', '❌ Error loading script.js', 'error');
+            };
+            document.head.appendChild(script);
+        }
+        
+        // Initialize tests
+        window.onload = function() {
+            // Test CSS loading
+            const testElement = document.createElement('div');
+            testElement.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            if (testElement.style.background.includes('gradient')) {
+                updateTestResult('css-test', '✅ CSS gradients and modern features working correctly.', 'success');
+            }
+            
+            // Load main script for testing
+            loadMainScript();
+        };
+    </script>
+</body>
+</html>

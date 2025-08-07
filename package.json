@@ -1,0 +1,19 @@
+{
+  "name": "accountants-no-longer-count",
+  "version": "1.0.0",
+  "description": "Redefining the role of accountants and finance professionals beyond the numbers",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "build": "echo 'Build process for production'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": ["accounting", "finance", "professional-development", "gamification", "education"],
+  "author": "Accountants no longer count",
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "aos": "^2.3.4"
+  },
+  "devDependencies": {}
+}
